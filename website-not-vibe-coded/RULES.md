@@ -6,18 +6,19 @@ Rules for building any marketing or product website, for a person or an AI. They
 
 1. **Plan first, build when told.** Read the brief, ask the questions, write the plan, agree it. Don't start building until the owner says so. Planning and building are different modes; mixing them produces a site nobody asked for.
 2. **One page first.** Build the most important page, get it approved, then do the rest. The first page sets the standard for everything after it.
-3. **Wait for the references and the brand assets.** No visual design starts until the owner has supplied the reference sites or screenshots, the logo and any colours they own. The references are the North Star for layout, type, spacing and colour, and they override a brief's palette if the owner says so.
-4. **Confirm before reversing a choice.** If an audit suggests undoing something the owner chose, ask about that item on its own. A one-word "ok" to a list of suggestions is not consent to remove their decisions.
-5. **A question is not an instruction.** "Do we need X?" is answered, not built.
-6. **Commit locally, push only when asked.** Pushing may deploy. Say what is committed and wait for the word.
-7. **Audit after building, in order:** QA, design audit, SEO audit, copy pass. Fix everything that doesn't reverse an owner decision; list what does.
-8. **Keep internal documents out of the public repository.** Plans, pricing workings, competitor notes, research and audits stay git-ignored.
+3. **Wait for the references and the brand assets.** Ask for at least one design reference (a site or screenshots) before any visual work; never fall back on the usual generated look. No visual design starts until the owner has supplied it, the logo and any colours they own. The references are the North Star for layout, type, spacing and colour, and they override a brief's palette if the owner says so.
+4. **Ask which component library at the start.** Before building, ask the owner which off-the-shelf component library they want, and build every reusable part (buttons, fields, selects, cards, dialogs, tables) from it, themed to the brand. Don't hand-code one-off versions of components the library already has.
+5. **Confirm before reversing a choice.** If an audit suggests undoing something the owner chose, ask about that item on its own. A one-word "ok" to a list of suggestions is not consent to remove their decisions.
+6. **A question is not an instruction.** "Do we need X?" is answered, not built.
+7. **Commit locally, push only when asked.** Pushing may deploy. Say what is committed and wait for the word.
+8. **Audit after building, in order:** QA, design audit, SEO audit, copy pass. Fix everything that doesn't reverse an owner decision; list what does.
+9. **Keep internal documents out of the public repository.** Plans, pricing workings, competitor notes, research and audits stay git-ignored.
 
 ## 1b. Existing sites: form and substance
 
 The rules apply to every site, new or inherited. What changes on an existing site is the entry point and the line between what is ours to fix and what belongs to the site.
 
-**Entry point.** Skip rules 1 to 3 of section 1. The site is the reference: inherit its typefaces, colours, logo, grid and shape language and work inside them. Start with the audits in section 7 and produce the report below before changing anything.
+**Entry point.** Skip rules 1 to 4 of section 1 (use whatever component library the site already has; ask only if it has none). The site is the reference: inherit its typefaces, colours, logo, grid and shape language and work inside them. Start with the audits in section 7 and produce the report below before changing anything.
 
 **Form: always fix, no permission needed.** These never change what the site says or how it's branded.
 - Punctuation and typography: em and en dashes, exclamation marks, emoji, three-fragment stacks, colon-led headlines.
@@ -30,7 +31,7 @@ The rules apply to every site, new or inherited. What changes on an existing sit
 **Substance: inherit unless the owner asks.**
 - What the copy says: the claims, features, promises and positioning. A claim that looks overstated is reported, not changed; the owner may have grounds we don't know.
 - The voice, if it's already human. Plain copy with a few dashes gets the dashes fixed, not a rewrite.
-- Brand: typefaces, colours, logo, shape language. A second accent colour is a finding, not a fix.
+- Brand: typefaces, colours, logo, shape language. Colours or fonts that look off-brand are a finding, not a fix.
 - Structure: page order, section order, the site map, what lives on which page.
 - Imagery that exists.
 - Anything that looks deliberate. Ask about it on its own before touching it.
@@ -40,7 +41,7 @@ The rules apply to every site, new or inherited. What changes on an existing sit
 **The report, before any change.** Three lists:
 - *Fixing*: form. Done unless told otherwise.
 - *Recommend*: grey zone and taste. The owner decides each one.
-- *Flagged*: substance we won't touch: unsourced claims, stale legal clauses, brand choices that break the colour budget.
+- *Flagged*: substance we won't touch: unsourced claims, stale legal clauses, brand choices that clash with these rules.
 
 Fix in order of cost and effect: copy form first, then components, then hygiene. Show the owner after each layer.
 
@@ -87,8 +88,8 @@ Write like a person who has done the reader's job and knows what hurts. Plain, d
 ## 4. Visual design
 
 **Never**
-- Default font pairings: one sans at flat weights, the usual system or framework fonts everywhere.
-- Out-of-the-box component-library looks: stock dark mode, the same large radius on every card, default grey borders, framework-default backgrounds.
+- Fonts picked by default instead of from the brand or the references, set at one flat weight.
+- Out-of-the-box component-library looks (use the library, but theme it): stock dark mode, the same large radius on every card, default grey borders, framework-default backgrounds.
 - Icon grids with a coloured box behind every icon.
 - Eyebrow labels (small uppercase text above a heading). Headings stand on their own.
 - Decorative pills or badges. Pills only for live status data.
@@ -103,18 +104,19 @@ Write like a person who has done the reader's job and knows what hurts. Plain, d
 
 **Always**
 - Asymmetric, left-aligned grid. Offset columns. Everything snaps to grid lines.
+- Consistency everywhere: one spacing scale for padding and the gaps between components and content, and one size per heading level (h1, h2, h3) across every page. Define them once as tokens and reuse them; never set a one-off value inline.
 - Generous white space, uneven on purpose: more above a heading than below it.
-- Colour budget: about 90% neutrals and exactly one accent, used only for primary actions, active states and focal points. Take the accent from the logo, or its contrast. Only the logo shows the full brand palette together.
-- Dramatic type scale: large heavy headings, small legible body, several weights. A characterful heading face, a quiet body face, and a monospace for numbers that should feel like real data.
+- Colour comes from the brand and the references, never from a default. Use it with intent, for actions, states and focal points, not as decoration.
+- Typography comes from the brand and the references. Give it a clear hierarchy: headings, body and data each have a distinct role, size and weight.
 - Buttons that look like buttons, standard form fields, quiet hover states (a darken, a nudge), no glows.
-- Dark sections in deep tones, not pure black or saturated blue-black. Alternate dark and light bands for rhythm instead of decoration.
+- Section backgrounds follow the brand. Alternate bands for rhythm instead of decoration.
 - One signature shape taken from the logo or the brand, used in a few places only (photo crops, feature frames) so it stays special. If the owner likes it, keep it.
-- A two-tone headline (the last words in the accent) is allowed once, in the hero.
-- Band rhythm that means something: the most serious section gets the darkest band.
+- A two-tone headline is allowed once, in the hero, if the brand supports it.
+- Band rhythm that means something: the most serious section gets the strongest band.
 - The logo at a size that reads on desktop and phone. Any parent company gets one line in the footer and one link, nothing more.
 
 **Reference handling**
-- One reference site is a mood, not a template. Take the feel (one colour family in shades, dark hero and footer, heavy headings, a plain FAQ, a short closing band). Leave out what breaks the rules above.
+- One reference site is a mood, not a template. Take the feel (spacing, rhythm, hierarchy, tone, a plain FAQ, a short closing band). Leave out what breaks the rules above.
 - No text, images, icons, layout order, illustrations or code from the reference. Different typeface, different accent, different shape language. Stay clear of copyright trouble.
 
 ## 5. Page and component specifics
@@ -124,7 +126,7 @@ Write like a person who has done the reader's job and knows what hurts. Plain, d
 - **Feature lists:** typographic (bold line, short sentence) on the grid, not icon cards. An odd last item spans the full width rather than leaving a gap.
 - **Interactive demos:** bigger than feels comfortable; controls aligned with their labels; elements side by side at the same angle rather than overlapping; labels above the things they label; the explanation under the section title; no status chips the demo doesn't need; one control changes everything it should.
 - **Photos:** real scenes, large, in the signature frame if there is one; descriptive file names (`what-the-photo-shows-1600.jpg`, not `img1.jpg`); multiple sizes with `srcset`; remove stray logos or wrong details from generated images before use; the first image on the page has fetch priority, the rest load lazily.
-- **Forms:** full-width fields; radio options in equal columns across the form width; selects with the chevron clear of the edge; the submit button full width; only the fields that are needed; no privacy line under the button if a privacy page exists; error and success messages that say what to do next.
+- **Forms:** full-width fields; radio options in equal columns across the form width; dropdowns and combo boxes with real right padding so the chevron never touches the edge (a common vibe-coded fault), and the text never runs under the chevron; the submit button full width; only the fields that are needed; no privacy line under the button if a privacy page exists; error and success messages that say what to do next.
 - **Calculators and sliders:** large; a number and its unit must never wrap or separate at any width; no empty space above the result; one call to action.
 - **FAQ:** a plain accordion, thin borders, a plus icon, questions people actually ask before buying, one answer each.
 - **Footer:** parent-company line if any, a few columns of links, legal links on the base line. Column titles are styled text, not headings, so they don't pollute the page outline.
@@ -135,8 +137,9 @@ Write like a person who has done the reader's job and knows what hurts. Plain, d
 ## 6. Technical hygiene that makes it look built, not generated
 
 - Self-hosted fonts in woff2, preloaded; nothing from third-party font or script hosts.
-- One stylesheet, hand-edited. Never delete CSS by regex; it breaks selectors silently. The build fails on unbalanced braces.
+- One stylesheet (or the component library's theme), hand-edited. Never delete CSS by regex; it breaks selectors silently. The build fails on unbalanced braces.
 - Cache-busting on CSS and JS.
+- When mimicking a database, keep the data in JSON files and load it; never hard-code records into pages or components. Swapping in the real API later should mean changing one loader, not every page.
 - Descriptive page titles (under 60 characters) and unique meta descriptions; one h1 per page; alt text on every image.
 - Structured data only where it's true: organisation, product with real prices, FAQ from the real questions, website name.
 - One branded social share card for the whole site, rendered at 2x, with width, height and alt tags; a new file name whenever it changes so caches can't serve the old one; author and publish date meta tags.
@@ -147,9 +150,18 @@ Write like a person who has done the reader's job and knows what hurts. Plain, d
 
 ## 7. Audits, and what they look for
 
-**QA:** every link; the contrast of every text and control colour pair; layout at four widths; forms with empty and bad input; interactive parts in every state; the 404 page; the cookie banner in a fresh browser.
+**QA:** every link; text balance at every width (no widows, no odd breaks); the contrast of every text and control colour pair; layout at four widths; forms with empty and bad input; interactive parts in every state; the 404 page; the cookie banner in a fresh browser.
 
 **Design audit:** count sections per page and cut; find duplicate messages and calls to action; find anything on the banned list; check every image size; check that each page has one job.
+
+**Designer review (always, by a separate agent):** after every page is built or changed, and again before handover, run a separate review agent briefed as a world-class UX/UI designer with obsessive attention to detail, someone who also thinks like an out-of-this-world web designer, not a checklist. Give it the live page or screenshots at phone, tablet, laptop and wide desktop widths, not your own conclusions, so its eye isn't anchored on yours. It looks for:
+- Widows and orphans: a single word alone on the last line of a heading, paragraph, button or card.
+- Unusual line breaks: a heading that breaks in an awkward place, a name, number and unit or a price split across lines, a link wrapping onto two lines, a lone short line under a long one.
+- Rhythm and alignment: anything off the grid, uneven gaps between the same kind of element, mismatched heading sizes, padding that differs between components that should match, a column that ends far earlier than its neighbour.
+- Component craft: chevrons touching edges, text under icons, inconsistent radii, frames and tilts that don't match, hover and focus states that are missing or loud.
+- Hierarchy and flow: what the eye lands on first, whether each section has one job, where a visitor would hesitate.
+- Ideas beyond correctness: one or two moves a top designer would make to lift the page from tidy to memorable, within the brand and the rules.
+It reports in two lists, Fix (defects, with page, width and element) and Elevate (ideas). Fix the defects; offer the ideas to the owner. Re-run it after the fixes until Fix comes back empty.
 
 **SEO audit:** search terms present naturally; titles and descriptions; heading outline; structured data; internal links in body copy, not only menus; image file names; share image; indexing.
 
@@ -159,4 +171,4 @@ Write like a person who has done the reader's job and knows what hurts. Plain, d
 
 ## 8. The test at the end
 
-Show the site to someone who builds websites for a living and ask one question: "Could you tell this was made with AI?" If they hesitate, find the tell and remove it. The usual tells, in order of frequency: a dash in a sentence, an eyebrow label, a pill, a glow, three fragments in a row, a centred column of cards, a stock sans at one weight, a claim with no source, and copy that sounds pleased with itself.
+Show the site to someone who builds websites for a living and ask one question: "Could you tell this was made with AI?" If they hesitate, find the tell and remove it. The usual tells, in order of frequency: a dash in a sentence, an eyebrow label, a pill, a glow, three fragments in a row, a centred column of cards, a font picked by default at one weight, a claim with no source, and copy that sounds pleased with itself.
