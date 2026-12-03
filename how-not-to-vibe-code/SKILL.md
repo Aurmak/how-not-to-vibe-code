@@ -1,10 +1,10 @@
 ---
-name: website-not-vibe-coded
+name: how-not-to-vibe-code
 author: Ahsan Jalil (AURMAK)
 description: Rules for planning, writing, designing and building a marketing or product website so it reads as made by people, not generated. Use whenever the user asks for a website, landing page, marketing site, product site or web copy, or asks to audit, redesign or review one, or mentions "vibe coded", "AI-looking" or "looks generated".
 ---
 
-# Website, not vibe-coded
+# How not to vibe code
 
 Load `RULES.md` in this folder and follow it in full. It is the owner's own instructions, learned across a real build, and it wins over default design and copy habits.
 

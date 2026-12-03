@@ -1,4 +1,4 @@
-# website-not-vibe-coded
+# how-not-to-vibe-code
 
 A Claude Code skill: rules for planning, writing, designing and building a marketing or product website so it reads as made by people, not generated.
 
@@ -8,20 +8,20 @@ Written by Ahsan Jalil at [AURMAK](https://aurmak.com).
 
 ## Install
 
-Copy the `website-not-vibe-coded` folder into your skills folder:
+Copy the `how-not-to-vibe-code` folder into your skills folder:
 
 ```bash
-git clone https://github.com/Aurmak/website-not-vibe-coded.git
-cp -R website-not-vibe-coded/website-not-vibe-coded ~/.claude/skills/
+git clone https://github.com/Aurmak/how-not-to-vibe-code.git
+cp -R how-not-to-vibe-code/how-not-to-vibe-code ~/.claude/skills/
 ```
 
 Or, for one project only, into that project's `.claude/skills/` folder.
 
-The skill loads on its own when you ask Claude Code for a website, landing page, marketing site or web copy, or to audit or redesign one. You can also invoke it with `/website-not-vibe-coded`.
+The skill loads on its own when you ask Claude Code for a website, landing page, marketing site or web copy, or to audit or redesign one. You can also invoke it with `/how-not-to-vibe-code`.
 
-For Claude on the web or in the desktop app, zip the `website-not-vibe-coded` folder and upload it under Settings, Capabilities, Skills.
+For Claude on the web or in the desktop app, zip the `how-not-to-vibe-code` folder and upload it under Settings, Capabilities, Skills.
 
 ## What's inside
 
-- `website-not-vibe-coded/SKILL.md`: when the skill applies and how to use the rules at each stage, with two quick scans for copy and design.
-- `website-not-vibe-coded/RULES.md`: the full rulebook.
+- `how-not-to-vibe-code/SKILL.md`: when the skill applies and how to use the rules at each stage, with two quick scans for copy and design.
+- `how-not-to-vibe-code/RULES.md`: the full rulebook.
